@@ -1,0 +1,27 @@
+digraph Model {
+graph [rankdir=LR, bgcolor="white", pad=0.35, nodesep=0.45, ranksep=1.05, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Kavramsal ER modeli — min–max kardinaliteler", fontsize=24];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=10, color="#475569", fontcolor="#334155", dir=none, labeldistance=1.8];
+Customers [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Customers</B></FONT></TD></TR><TR><TD ALIGN="LEFT">CustomerID [ID]</TD></TR><TR><TD ALIGN="LEFT">FirstName</TD></TR><TR><TD ALIGN="LEFT">LastName</TD></TR><TR><TD ALIGN="LEFT">Email [UQ]</TD></TR><TR><TD ALIGN="LEFT">Phone</TD></TR><TR><TD ALIGN="LEFT">DriverLicenseNo [UQ]</TD></TR><TR><TD ALIGN="LEFT">BirthDate</TD></TR></TABLE>>];
+Brands [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Brands</B></FONT></TD></TR><TR><TD ALIGN="LEFT">BrandID [ID]</TD></TR><TR><TD ALIGN="LEFT">BrandName [UQ]</TD></TR></TABLE>>];
+Categories [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Categories</B></FONT></TD></TR><TR><TD ALIGN="LEFT">CategoryID [ID]</TD></TR><TR><TD ALIGN="LEFT">CategoryName [UQ]</TD></TR><TR><TD ALIGN="LEFT">Description [opsiyonel]</TD></TR></TABLE>>];
+Models [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Models</B></FONT></TD></TR><TR><TD ALIGN="LEFT">ModelID [ID]</TD></TR><TR><TD ALIGN="LEFT">ModelName</TD></TR></TABLE>>];
+Branches [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Branches</B></FONT></TD></TR><TR><TD ALIGN="LEFT">BranchID [ID]</TD></TR><TR><TD ALIGN="LEFT">BranchName</TD></TR><TR><TD ALIGN="LEFT">City</TD></TR><TR><TD ALIGN="LEFT">Address</TD></TR><TR><TD ALIGN="LEFT">Phone</TD></TR></TABLE>>];
+Vehicles [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Vehicles</B></FONT></TD></TR><TR><TD ALIGN="LEFT">VehicleID [ID]</TD></TR><TR><TD ALIGN="LEFT">PlateNumber [UQ]</TD></TR><TR><TD ALIGN="LEFT">ModelYear</TD></TR><TR><TD ALIGN="LEFT">Color</TD></TR><TR><TD ALIGN="LEFT">Mileage</TD></TR><TR><TD ALIGN="LEFT">DailyPrice</TD></TR><TR><TD ALIGN="LEFT">IsActive</TD></TR></TABLE>>];
+Employees [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Employees</B></FONT></TD></TR><TR><TD ALIGN="LEFT">EmployeeID [ID]</TD></TR><TR><TD ALIGN="LEFT">FirstName</TD></TR><TR><TD ALIGN="LEFT">LastName</TD></TR><TR><TD ALIGN="LEFT">Email [UQ]</TD></TR><TR><TD ALIGN="LEFT">Position</TD></TR><TR><TD ALIGN="LEFT">HireDate</TD></TR></TABLE>>];
+Reservations [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Reservations</B></FONT></TD></TR><TR><TD ALIGN="LEFT">ReservationID [ID]</TD></TR><TR><TD ALIGN="LEFT">StartDate</TD></TR><TR><TD ALIGN="LEFT">EndDate</TD></TR><TR><TD ALIGN="LEFT">ReservationDate</TD></TR><TR><TD ALIGN="LEFT">AgreedDailyPrice</TD></TR><TR><TD ALIGN="LEFT">Status</TD></TR></TABLE>>];
+Rentals [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Rentals</B></FONT></TD></TR><TR><TD ALIGN="LEFT">RentalID [ID]</TD></TR><TR><TD ALIGN="LEFT">PickupDate</TD></TR><TR><TD ALIGN="LEFT">ReturnDate [opsiyonel]</TD></TR><TR><TD ALIGN="LEFT">PickupMileage</TD></TR><TR><TD ALIGN="LEFT">ReturnMileage [opsiyonel]</TD></TR></TABLE>>];
+Payments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Payments</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PaymentID [ID]</TD></TR><TR><TD ALIGN="LEFT">Amount</TD></TR><TR><TD ALIGN="LEFT">PaymentDate</TD></TR><TR><TD ALIGN="LEFT">PaymentMethod</TD></TR></TABLE>>];
+Maintenance [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748b"><TR><TD BGCOLOR="#163c55"><FONT COLOR="white"><B>Maintenance</B></FONT></TD></TR><TR><TD ALIGN="LEFT">MaintenanceID [ID]</TD></TR><TR><TD ALIGN="LEFT">StartDate</TD></TR><TR><TD ALIGN="LEFT">EndDate</TD></TR><TR><TD ALIGN="LEFT">Description</TD></TR><TR><TD ALIGN="LEFT">Cost</TD></TR><TR><TD ALIGN="LEFT">Status</TD></TR></TABLE>>];
+Brands -> Models [taillabel="1", headlabel="0..*", label="marka"];
+Categories -> Models [taillabel="1", headlabel="0..*", label="kategori"];
+Models -> Vehicles [taillabel="1", headlabel="0..*", label="model"];
+Branches -> Vehicles [taillabel="1", headlabel="0..*", label="filo"];
+Branches -> Employees [taillabel="1", headlabel="0..*", label="çalışan"];
+Customers -> Reservations [taillabel="1", headlabel="0..*", label="rezervasyon"];
+Vehicles -> Reservations [taillabel="1", headlabel="0..*", label="araç"];
+Reservations -> Rentals [taillabel="1", headlabel="0..1", label="kiralamaya dönüşür"];
+Employees -> Rentals [taillabel="1", headlabel="0..*", label="teslim"];
+Rentals -> Payments [taillabel="1", headlabel="0..*", label="ödeme"];
+Vehicles -> Maintenance [taillabel="1", headlabel="0..*", label="bakım"];
+}
